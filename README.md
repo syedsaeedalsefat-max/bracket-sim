@@ -5,47 +5,93 @@ An interactive single-page 3D simulator and calculation tool built for the **DME
 
 ---
 
-## 🟢 How to Run This Programme (Simple Step-by-Step Guide)
-
-Follow these simple steps to run this simulator on any computer (Windows, Mac, or Linux):
-
-### What you need first:
-Make sure you have **Node.js** installed on your computer. If you do not have it, download and install the LTS version from [https://nodejs.org/](https://nodejs.org/).
+# 🟢 Beginner's Guide: How to Run This Programme
+### *(No IT or coding experience needed — just follow these simple steps!)*
 
 ---
 
-### Step 1: Open Terminal or Command Prompt
-- On Windows: Press `Win + R`, type `cmd` or `powershell`, and press Enter.
-- Or open your terminal inside VS Code.
+### Phase 1: One-Time Setup (Takes 2 minutes)
 
-### Step 2: Go to the Project Folder
-Type `cd` followed by the folder path where you downloaded or cloned this project, then press Enter. For example:
-```bash
-cd bracket-sim
-```
+1. **Install Node.js (Required to run the app):**
+   - Go to 👉 **[https://nodejs.org/](https://nodejs.org/)**
+   - Click the big green button that says **"LTS (Recommended For Most Users)"**.
+   - Open the downloaded installer file and click **"Next" ➡️ "Next" ➡️ "Install"**.
+   - *(If you already have Node.js installed, you can skip this step!)*
 
-### Step 3: Install the Dependencies (one-time only)
-Type this command and press Enter:
+2. **Download this project:**
+   - On GitHub, click the green **`<> Code`** button near the top right of this page.
+   - Click **"Download ZIP"**.
+   - Right-click the downloaded ZIP file on your computer and select **"Extract All..."** to unzip it.
+
+---
+
+### Phase 2: Open the Project Folder
+
+#### 🪟 On Windows (The Easiest Way):
+1. Open the unzipped **`bracket-sim`** folder so you see files like `package.json` and `README.md`.
+2. Click on the **address bar** at the very top of your file window (where the folder path is written).
+3. Type **`cmd`** and press **Enter** on your keyboard.
+   > *A black Command Prompt window will instantly open right in your project folder!*
+
+#### 🍎 On Mac:
+1. Right-click the unzipped **`bracket-sim`** folder.
+2. Click **"New Terminal at Folder"** (or open Terminal and type `cd ` and drag the folder into the terminal).
+
+---
+
+### Phase 3: Run the 2 Commands
+
+In the black window that just opened, copy and paste these two commands one by one:
+
+#### 1️⃣ First Command: Install Packages
+Copy this, paste it into the black window, and press **Enter**:
 ```bash
 npm install
 ```
-*(Wait 10–30 seconds for the packages to finish installing.)*
+*Wait about 15–30 seconds. You will see progress bars while it downloads the 3D graphics tools. When it finishes, your prompt will reappear.*
 
-### Step 4: Start the Programme
-Type this command and press Enter:
+#### 2️⃣ Second Command: Start the Simulator
+Copy this, paste it into the black window, and press **Enter**:
 ```bash
 npm run dev
 ```
-
-### Step 5: Open the Web Page
-You will see a link like:
+You will immediately see text that looks like this:
 ```text
-  ➜  Local:   http://localhost:5173/
-```
-Hold `Ctrl` and click the link, or open your web browser (Chrome, Edge, Firefox, Safari) and go to:
-👉 **`http://localhost:5173`**
+  VITE v5.x.x  ready in 300 ms
 
-That's it! The full 3D bracket simulator is now running live on your screen.
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+```
+
+---
+
+### Phase 4: Open in Your Browser!
+
+1. Open your web browser (**Google Chrome, Microsoft Edge, Safari, or Firefox**).
+2. Type or click this link:
+   👉 **`http://localhost:5173`**
+
+🎉 **Congratulations!** The 3D bracket simulator is now running live on your screen!
+- You can click and drag with your mouse to rotate the 3D bracket.
+- Use the sliders on the right to change the load and plate thickness.
+- Scroll to the bottom to view the AI log, group reflections, or click **"Export Printable Report (PDF)"** to save your coursework report.
+
+---
+
+### 🛑 How to Stop or Close the Programme
+When you are done:
+- Simply close the browser tab.
+- In the black terminal window, press **`Ctrl + C`** (or just close the window with the **X** button).
+
+---
+
+### ❓ Quick Troubleshooting (Common Questions)
+
+- **Q: It says `'npm' is not recognized as an internal or external command`.**  
+  👉 **Answer:** You installed Node.js while the terminal was open. Simply close the black window and open it again, or restart your computer.
+
+- **Q: Do I need to run `npm install` every single time?**  
+  👉 **Answer:** No! You only run `npm install` the very first time. Next time, just open the folder and run `npm run dev`.
 
 ---
 
