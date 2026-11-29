@@ -1,158 +1,105 @@
 # Bracket Sim — DME49A Group 06
-### Marine Engineering Case Study: Small Cooling-Water Pump Support Bracket 3D Simulator
-
-An interactive single-page 3D simulator and calculation tool built for the **DME49A Marine Engineering Case Study (Group 06)**.
+> Small Cooling-Water Pump Support Bracket 3D Simulator
 
 ---
 
-# 🟢 Beginner's Guide: How to Run This Programme
-### *(No IT or coding experience needed — just follow these simple steps!)*
+## Quick Start (Terminal Only)
 
----
+Run everything directly in your terminal. No website downloads needed.
 
-### Phase 1: One-Time Setup (Takes 2 minutes)
+### 🪟 Windows (PowerShell or Command Prompt)
 
-1. **Install Node.js (Required to run the app):**
-   - Go to 👉 **[https://nodejs.org/](https://nodejs.org/)**
-   - Click the big green button that says **"LTS (Recommended For Most Users)"**.
-   - Open the downloaded installer file and click **"Next" ➡️ "Next" ➡️ "Install"**.
-   - *(If you already have Node.js installed, you can skip this step!)*
-
-2. **Download this project:**
-   - On GitHub, click the green **`<> Code`** button near the top right of this page.
-   - Click **"Download ZIP"**.
-   - Right-click the downloaded ZIP file on your computer and select **"Extract All..."** to unzip it.
-
----
-
-### Phase 2: Open the Project Folder
-
-#### 🪟 On Windows (The Easiest Way):
-1. Open the unzipped **`bracket-sim`** folder so you see files like `package.json` and `README.md`.
-2. Click on the **address bar** at the very top of your file window (where the folder path is written).
-3. Type **`cmd`** and press **Enter** on your keyboard.
-   > *A black Command Prompt window will instantly open right in your project folder!*
-
-#### 🍎 On Mac:
-1. Right-click the unzipped **`bracket-sim`** folder.
-2. Click **"New Terminal at Folder"** (or open Terminal and type `cd ` and drag the folder into the terminal).
-
----
-
-### Phase 3: Run the 2 Commands
-
-In the black window that just opened, copy and paste these two commands one by one:
-
-#### 1️⃣ First Command: Install Packages
-Copy this, paste it into the black window, and press **Enter**:
-```bash
-npm install
+#### Step 1: Install Node.js
+```powershell
+winget install OpenJS.NodeJS.LTS
 ```
-*Wait about 15–30 seconds. You will see progress bars while it downloads the 3D graphics tools. When it finishes, your prompt will reappear.*
+*(Close and reopen your terminal after this step).*
 
-#### 2️⃣ Second Command: Start the Simulator
-Copy this, paste it into the black window, and press **Enter**:
-```bash
+#### Step 2: Download & Enter Project
+```powershell
+git clone https://github.com/syedsaeedalsefat-max/bracket-sim.git
+cd bracket-sim
+```
+
+#### Step 3: Install & Start
+```powershell
+npm install
 npm run dev
 ```
-You will immediately see text that looks like this:
-```text
-  VITE v5.x.x  ready in 300 ms
 
-  ➜  Local:   http://localhost:5173/
-  ➜  Network: use --host to expose
+#### Step 4: Open in Browser
+Open: **http://localhost:5173**
+
+---
+
+### 🍎 Mac (Terminal)
+
+#### Step 1: Install Node.js
+```bash
+brew install node
 ```
 
----
+#### Step 2: Download & Enter Project
+```bash
+git clone https://github.com/syedsaeedalsefat-max/bracket-sim.git
+cd bracket-sim
+```
 
-### Phase 4: Open in Your Browser!
+#### Step 3: Install & Start
+```bash
+npm install
+npm run dev
+```
 
-1. Open your web browser (**Google Chrome, Microsoft Edge, Safari, or Firefox**).
-2. Type or click this link:
-   👉 **`http://localhost:5173`**
-
-🎉 **Congratulations!** The 3D bracket simulator is now running live on your screen!
-- You can click and drag with your mouse to rotate the 3D bracket.
-- Use the sliders on the right to change the load and plate thickness.
-- Scroll to the bottom to view the AI log, group reflections, or click **"Export Printable Report (PDF)"** to save your coursework report.
-
----
-
-### 🛑 How to Stop or Close the Programme
-When you are done:
-- Simply close the browser tab.
-- In the black terminal window, press **`Ctrl + C`** (or just close the window with the **X** button).
+#### Step 4: Open in Browser
+Open: **http://localhost:5173**
 
 ---
 
-### ❓ Quick Troubleshooting (Common Questions)
+### 🐧 Linux (Ubuntu / Debian)
 
-- **Q: It says `'npm' is not recognized as an internal or external command`.**  
-  👉 **Answer:** You installed Node.js while the terminal was open. Simply close the black window and open it again, or restart your computer.
+#### Step 1: Install Node.js & Git
+```bash
+sudo apt update && sudo apt install -y nodejs npm git
+```
 
-- **Q: Do I need to run `npm install` every single time?**  
-  👉 **Answer:** No! You only run `npm install` the very first time. Next time, just open the folder and run `npm run dev`.
+#### Step 2: Download & Enter Project
+```bash
+git clone https://github.com/syedsaeedalsefat-max/bracket-sim.git
+cd bracket-sim
+```
 
----
+#### Step 3: Install & Start
+```bash
+npm install
+npm run dev
+```
 
-## ⚠️ Academic & Engineering Disclaimer
-> **Important:** All analytical results, 3D deformation views, stress tints, and sensitivity curves generated by this simulator are theoretical estimates designed for education, design comparison, and presentation. **All formal engineering evidence submitted for coursework assessment must originate from the student team's own Ansys FEA runs.**
-
----
-
-## 🛠️ Features Overview
-
-1. **3D Interactive Bracket Viewer (Left Column):**
-   - Solid L-bracket body (200 mm projection × 120 mm width × 150 mm height).
-   - **Load Patch:** Last 50 mm in orange with label `LOAD PATCH 50 × 120 mm`.
-   - **Fixed Boundary:** Blue hatched rear face with label `FIXED — entire rear face`.
-   - **Load Arrows:** 8 animated downward force arrows scaled with your applied load.
-   - **3D Dimensions:** Visual tags for 200, 150, 120, 10, and 50 mm.
-   - **Camera Controls:** Orbit (rotate), Pan (drag), Zoom (scroll), plus buttons for **Isometric**, **Front**, **Side**, and **Top** views.
-   - **Deformation View:** Slider (1× to 200×, default 100×) showing downward beam bending with permanent caption.
-   - **Screenshot Button:** Saves a clean PNG image stamped with `"ILLUSTRATION — not an FEA result"`.
-   - **Stress Tint:** Visual green→red bending stress gradient with required disclaimer caption.
-   - **Triangular Gusset Plate:** Renders stiffener rib when gusset toggle is turned ON.
-
-2. **Simulation Controls & Calculations (Right Column):**
-   - **Section 1 (Inputs):** Load slider (0–3000 N), plate thickness slider (5–20 mm), material dropdown (Structural Steel, Stainless 316, Aluminium 5083), gusset toggle with leg length slider (30–80 mm), and reset button.
-   - **Section 2 (Analytical Results):** Metric cards showing Root Moment ($M$), Bending Stress ($\sigma_{\text{bend}}$), Shear Stress ($\tau$), von Mises ($\sigma_{\text{vm}}$), Tip Deflection ($\delta$), Factor of Safety ($\text{FoS}$), Volume ($V$), Mass ($m$), and Pressure ($p$).
-   - **Section 3 (Target Check):** Pass/Fail badges for $\text{FoS} \ge 2.0$ and $\delta \le 1.0\text{ mm}$.
-   - **Section 4 (Verification):** Editable tables for your Ansys mesh convergence study and reaction force equilibrium check ($< 1\%$ error pass badge).
-   - **Section 5 (Modification Comparison):** Side-by-side trade-off table comparing the original bracket against the gusseted model.
-   - **Section 6 (Context & Assumptions):** Editable pump consequences paragraph and pre-filled FEA assumptions list.
-   - **Section 7 (Sensitivity Charts):** Interactive line charts showing FoS and Tip Deflection across thicknesses 5–20 mm with target reference lines.
-
-3. **Coursework Reporting & Export (Bottom Section):**
-   - **AI-Use Log:** Table to record AI tools, purpose, and verification methods.
-   - **Contribution Record:** Work breakdown for members S1, S2, and S3.
-   - **Individual Reflections:** Reflective writing prompts for each team member.
-   - **Export Report:** Generates a complete, print-ready HTML/PDF report ready to submit to your lecturer.
+#### Step 4: Open in Browser
+Open: **http://localhost:5173**
 
 ---
 
-## 📐 Governing Analytical Formulas
+## Stop the Programme
+Press `Ctrl + C` in the terminal to stop.
 
-Implemented in [`src/analytical.ts`](./src/analytical.ts):
+---
 
-| Parameter | Formula | Notes |
+## ⚠️ Academic Disclaimer
+All analytical estimates and 3D visual deformations in this tool are for educational and comparative purposes. All formal engineering evidence submitted for assessment must originate from the team's own Ansys FEA runs.
+
+---
+
+## 📐 Governing Formulas
+
+| Metric | Formula | Sanity Check (P=1000N, t=10mm, Steel) |
 | :--- | :--- | :--- |
-| **Bending Moment (Root)** | $M = P \times L$ | Or $M = P \times (L - g)$ when gusset is active |
-| **Second Moment of Area** | $I = \frac{b \cdot t^3}{12}$ | Rectangular cross-section ($b = 120\text{ mm}$) |
-| **Bending Stress (Root)** | $\sigma_{\text{bend}} = \frac{M \cdot (t / 2)}{I} = \frac{6 P L}{b t^2}$ | Peak tensile stress at upper root surface |
-| **Transverse Shear Stress** | $\tau = 1.5 \times \frac{P}{b \cdot t}$ | Parabolic shear distribution across rectangular plate |
-| **von Mises Stress Estimate** | $\sigma_{\text{vm}} = \sqrt{\sigma_{\text{bend}}^2 + 3 \tau^2}$ | Combined multiaxial yield criterion |
-| **Tip Deflection** | $\delta = \frac{P \cdot L^3}{3 E I}$ | Cantilever tip displacement under end point load |
-| **Factor of Safety** | $\text{FoS} = \frac{\sigma_y}{\sigma_{\text{vm}}}$ | Ratio of material yield strength to equivalent stress |
-| **Volume (Original)** | $V = (200 \times 120 \times t) + (150 \times 120 \times t) - (120 \times t^2)$ | Accounts for corner intersection overlap |
-| **Mass** | $m = V \times 10^{-9} \times \rho$ | Converted from $\text{mm}^3$ and $\text{kg/m}^3$ to $\text{kg}$ |
-| **Load-Patch Pressure** | $p = \frac{P}{50 \times 120} = \frac{P}{6000}$ | Uniform nominal pressure over $50 \times 120\text{ mm}$ patch |
-
-### Default Sanity Check ($P = 1000\text{ N}$, $t = 10\text{ mm}$, Structural Steel, Gusset OFF):
-- $\sigma_{\text{bend}} = 100.0\text{ MPa}$
-- $\tau = 1.25\text{ MPa}$
-- $\sigma_{\text{vm}} \approx 100.02\text{ MPa}$
-- $\delta \approx 1.333\text{ mm}$
-- $\text{FoS} \approx 2.50$
-- $m \approx 3.20\text{ kg}$
-- $p \approx 0.167\text{ MPa}$
+| **Root Moment (M)** | $M = P \times L$ | $200{,}000\text{ N}\cdot\text{mm}$ |
+| **Second Moment (I)** | $I = \frac{b \cdot t^3}{12}$ | $10{,}000\text{ mm}^4$ |
+| **Bending Stress** | $\sigma_{\text{bend}} = \frac{M \cdot (t/2)}{I}$ | $100.0\text{ MPa}$ |
+| **Shear Stress** | $\tau = 1.5 \times \frac{P}{b \cdot t}$ | $1.25\text{ MPa}$ |
+| **von Mises Stress** | $\sigma_{\text{vm}} = \sqrt{\sigma_{\text{bend}}^2 + 3\tau^2}$ | $100.02\text{ MPa}$ |
+| **Tip Deflection** | $\delta = \frac{P \cdot L^3}{3EI}$ | $1.333\text{ mm}$ |
+| **Factor of Safety** | $\text{FoS} = \frac{\sigma_y}{\sigma_{\text{vm}}}$ | $2.50$ (Target $\ge 2.0$) |
+| **Mass** | $m = V \times 10^{-9} \times \rho$ | $3.20\text{ kg}$ |
+| **Patch Pressure** | $p = \frac{P}{6000}$ | $0.167\text{ MPa}$ |
