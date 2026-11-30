@@ -99,14 +99,6 @@ Press `Ctrl + C` in the terminal to stop.
 
 ---
 
-## 🎬 Animated Presentation Video
-You can watch the complete animated engineering presentation with synchronized voiceover narration, live 3D deformation, and audio:
-- **In-App:** Click the **"Watch Animated Video"** button in the top navigation bar.
-- **Standalone:** Double-click [`bracket-sim-animated-video.html`](bracket-sim-animated-video.html) to open it directly in any web browser without needing to run any server.
-- **Video Export:** Use the **"Export WebM Video"** button inside the player to record and download the presentation as an HD video file.
-
----
-
 ## ⚠️ Academic Disclaimer
 All analytical estimates and 3D visual deformations in this tool are for educational and comparative purposes. All formal engineering evidence submitted for assessment must originate from the team's own Ansys FEA runs.
 
