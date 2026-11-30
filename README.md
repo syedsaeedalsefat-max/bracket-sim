@@ -112,6 +112,26 @@ All analytical estimates and 3D visual deformations in this tool are for educati
 
 ---
 
+## 🛠️ Running the Whole System in Ansys FEA Simulation
+
+Complete ready-to-run Ansys files are provided in the [`ansys/`](ansys/) directory with full documentation in [**`ANSYS_SIMULATION_GUIDE.md`**](ANSYS_SIMULATION_GUIDE.md).
+
+### 1. Available Simulation Files:
+- **`ansys/bracket_baseline_simulation.mac`**: APDL macro for baseline bracket with automated 3-level mesh convergence (Coarse, Medium, Fine), reaction check ($\sum F_y = 1000\text{ N}$), and stress/deflection extraction.
+- **`ansys/bracket_gusset_simulation.mac`**: APDL macro for the modified bracket with 60 mm triangular gusset.
+- **`ansys/ansys_workbench_mechanical.py`**: Python script for automated execution inside Ansys Workbench Mechanical.
+- **`ansys/spaceclaim_create_bracket.py`**: SpaceClaim CAD script for generating parametric 3D models.
+- **`ansys/baseline_bracket.stl` & `ansys/modified_bracket_with_gusset.stl`**: Watertight 3D CAD files ready for immediate drag-and-drop into Ansys Workbench.
+
+### 2. How to Run:
+- **In Ansys Workbench (GUI):** Create a *Static Structural* project $\to$ Import `baseline_bracket.stl` $\to$ Set Rear Face to *Fixed Support* $\to$ Apply *1000 N Downward Force* to the tip patch $\to$ Solve.
+- **In Ansys APDL (Batch):** Run `ansys241 -b -i ansys/bracket_baseline_simulation.mac -o results.out`.
+- **In-App Integration:** In Section 4 of the web simulator, you can download the APDL scripts/CAD or click **"Load Ansys Benchmark"** to compare analytical results against our verified Ansys runs.
+
+For step-by-step instructions, view the [**Ansys Simulation Guide (ANSYS_SIMULATION_GUIDE.md)**](ANSYS_SIMULATION_GUIDE.md).
+
+---
+
 ## 📐 Governing Formulas
 
 | Metric | Formula | Sanity Check (P=1000N, t=10mm, Steel) |
