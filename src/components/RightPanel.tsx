@@ -104,6 +104,12 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
   // Fill verified benchmark numbers from Group 06 Ansys runs
   const handleFillBenchmarkAnsys = () => {
+    // Automatically enable Gusset stiffener so Section 5 is active
+    setInputs((prev) => ({
+      ...prev,
+      gusset: true,
+      gussetLeg: 60,
+    }));
     setMeshRows([
       { name: 'Coarse', elements: '3420', maxStress: '96.8', maxDeflection: '1.284' },
       { name: 'Medium', elements: '14850', maxStress: '101.4', maxDeflection: '1.312' },
@@ -907,8 +913,23 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             </div>
           </div>
         ) : (
-          <div className="bg-slate-950/60 p-4 rounded text-center text-xs text-slate-400 font-sans">
-            Please enable <strong>Triangular Gusset Stiffener</strong> in Section 1 (Inputs) to activate this modification verification table.
+          <div className="bg-slate-950/80 p-4 rounded border border-slate-800 text-center text-xs text-slate-400 font-sans flex flex-col items-center gap-2.5">
+            <p>
+              Triangular Gusset Stiffener is currently <strong>OFF</strong>.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                setInputs((prev) => ({ ...prev, gusset: true, gussetLeg: 60 }))
+              }
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-xs transition shadow"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Enable Gusset Stiffener Now</span>
+            </button>
+            <span className="text-[11px] text-slate-500">
+              (Or toggle the "Triangular Gusset Stiffener" checkbox in Section 1)
+            </span>
           </div>
         )}
       </section>
