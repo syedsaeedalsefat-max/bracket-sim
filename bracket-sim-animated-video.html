@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bracket Sim Animated Presentation — DME49A Group 06</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #030712;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    header {
+      height: 56px;
+      background-color: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #06b6d4;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .title-area h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .title-area span {
+      color: #06b6d4;
+      font-family: monospace;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .export-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .export-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .recording-indicator {
+      background: #dc2626 !important;
+      animation: pulseRed 1.2s infinite;
+    }
+    @keyframes pulseRed {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      position: relative;
+      overflow: hidden;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      cursor: pointer;
+    }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .play-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+      transition: transform 0.2s;
+    }
+    .play-circle:hover {
+      transform: scale(1.1);
+      background: #06b6d4;
+    }
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-left: 26px solid #ffffff;
+      margin-left: 6px;
+    }
+    footer {
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid #1e293b;
+      padding: 10px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 20;
+    }
+    .chapter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .timeline-segments {
+      flex: 1;
+      display: flex;
+      gap: 4px;
+      height: 8px;
+      cursor: pointer;
+    }
+    .segment {
+      flex: 1;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .segment-fill {
+      height: 100%;
+      width: 0%;
+      background: #06b6d4;
+      transition: width 0.08s linear;
+    }
+    .time-counter {
+      font-size: 12px;
+      font-family: monospace;
+      color: #94a3b8;
+      min-width: 60px;
+      text-align: right;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .playback-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .ctrl-btn:hover {
+      color: #ffffff;
+      background: #1e293b;
+    }
+    .play-pause-btn {
+      background: #06b6d4;
+      color: #030712;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    .play-pause-btn:hover {
+      background: #22d3ee;
+      color: #000000;
+    }
+    .scene-info {
+      display: flex;
+      flex-direction: column;
+      margin-left: 8px;
+    }
+    .scene-category {
+      font-size: 10px;
+      font-family: monospace;
+      color: #06b6d4;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .scene-title-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .settings-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .toggle-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: monospace;
+      cursor: pointer;
+      border: 1px solid #1e293b;
+      background: #0f172a;
+      color: #94a3b8;
+      transition: all 0.2s;
+    }
+    .toggle-badge.active {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: rgba(6, 182, 212, 0.5);
+      color: #22d3ee;
+    }
+    .speed-pills {
+      display: flex;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-family: monospace;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: rgba(6, 182, 212, 0.2);
+      color: #22d3ee;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo-badge">⚓</div>
+      <div class="title-area">
+        <h1>Bracket Sim — <span>DME49A Group 06</span></h1>
+        <div class="subtitle">Small Cooling-Water Pump Support Bracket Animated Presentation</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="exportVideoBtn" class="export-btn" title="Download HD WebM Video">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export WebM Video</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CANVAS STAGE -->
+  <main id="mainContainer">
+    <canvas id="videoCanvas" width="1920" height="1080"></canvas>
+    <div id="playOverlay" class="play-overlay" style="display: none;">
+      <div class="play-circle">
+        <div class="play-triangle"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER PLAYBACK CONTROLS -->
+  <footer>
+    <div class="chapter-bar">
+      <div class="timeline-segments" id="timelineSegments">
+        <!-- 8 segments generated by JS -->
+      </div>
+      <div class="time-counter" id="timeCounter">01 / 08</div>
+    </div>
+
+    <div class="controls-row">
+      <div class="playback-group">
+        <button id="prevBtn" class="ctrl-btn" title="Previous Scene">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+        </button>
+        <button id="playPauseBtn" class="ctrl-btn play-pause-btn" title="Play / Pause">
+          <svg id="playPauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <button id="nextBtn" class="ctrl-btn" title="Next Scene">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button id="restartBtn" class="ctrl-btn" title="Restart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+
+        <div class="scene-info">
+          <span class="scene-category" id="sceneCategory">PROJECT OVERVIEW</span>
+          <span class="scene-title-text" id="sceneTitle">Small Cooling-Water Pump Support Bracket</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div id="voiceToggle" class="toggle-badge active" title="Toggle Voiceover Narration">
+          <span style="font-size: 8px;">●</span> Voice ON
+        </div>
+        <div id="soundToggle" class="toggle-badge active" title="Toggle SFX & Synth Audio">
+          <span style="font-size: 8px;">●</span> Audio ON
+        </div>
+        <div class="speed-pills">
+          <button class="speed-btn active" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="1.25">1.25x</button>
+          <button class="speed-btn" data-speed="1.5">1.5x</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // SCRIPT DATA & DEFINITIONS
+    // ==========================================
+    const SCENES = [
+      {
+        id: 1,
+        category: 'PROJECT OVERVIEW',
+        title: 'Small Cooling-Water Pump Support Bracket',
+        duration: 9,
+        narration: 'Welcome to DME49A Group 06. This project investigates the structural mechanics, deflection limits, and finite element verification of a small cooling-water pump support bracket.'
+      },
+      {
+        id: 2,
+        category: 'ENGINEERING CONTEXT',
+        title: 'Marine Engine Room & Misalignment Hazard',
+        duration: 10,
+        narration: 'In a ship engine room, the bracket supports a 100-kilogram auxiliary cooling pump under continuous vibration. Excessive cantilever deflection causes shaft misalignment between the pump and motor, leading to bearing vibration and seal failure.'
+      },
+      {
+        id: 3,
+        category: 'BASELINE GEOMETRY',
+        title: 'Dimensions & Boundary Constraints',
+        duration: 10,
+        narration: 'The baseline bracket is an L-shaped cantilever: 200 millimeters horizontal projection, 150 millimeters vertical mounting leg, 120 millimeters wide, and 10 millimeters uniform thickness. The rear face is fully fixed, and a 1000 Newton downward load acts on the tip patch.'
+      },
+      {
+        id: 4,
+        category: 'ANALYTICAL MECHANICS',
+        title: 'Governing Equations & Baseline Predictions',
+        duration: 11,
+        narration: 'Using classical Euler-Bernoulli beam theory: the root bending moment is 200 Newton meters, yielding 100 megapascals bending stress and a von Mises stress of 100.02 megapascals. For structural steel, the factor of safety is 2.50.'
+      },
+      {
+        id: 5,
+        category: 'CRITICAL DEFLECTION',
+        title: 'The Shaft Alignment Threshold Warning',
+        duration: 10,
+        narration: 'Although the factor of safety exceeds our target of 2.0, the analytical tip deflection is 1.33 millimeters. This exceeds our strict 1.0 millimeter shaft alignment tolerance! A redesign is essential to prevent operational failure.'
+      },
+      {
+        id: 6,
+        category: 'DESIGN MODIFICATION',
+        title: 'Triangular Gusset Stiffener Optimization',
+        duration: 11,
+        narration: 'To solve this, Group 06 introduces a 60 millimeter triangular gusset stiffener. The gusset reduces the effective cantilever span from 200 to 140 millimeters, slashing bending stress by 30 percent and reducing tip deflection to just 0.457 millimeters.'
+      },
+      {
+        id: 7,
+        category: 'FEA VERIFICATION',
+        title: 'Mesh Convergence & Singularity Awareness',
+        duration: 11,
+        narration: 'Finite element verification evaluates coarse, medium, and fine meshes. We verify static equilibrium where reaction force matches the 1000 Newton load, while recognizing that the sharp 90-degree internal corner exhibits stress singularity without a fillet.'
+      },
+      {
+        id: 8,
+        category: 'SUMMARY & DELIVERABLES',
+        title: 'Engineering Conclusions & Group Deliverables',
+        duration: 10,
+        narration: 'In conclusion, the gusset modification safely satisfies both the factor of safety requirement and the 1.0 millimeter deflection limit. Group 06 has integrated geometry modelling, FEA simulation, and technical communication into this comprehensive 3D simulator.'
+      }
+    ];
+
+    let currentSceneIdx = 0;
+    let sceneProgress = 0;
+    let isPlaying = true;
+    let playbackSpeed = 1.0;
+    let isVoiceEnabled = true;
+    let isAudioEnabled = true;
+    let totalTime = 0;
+    let isRecording = false;
+
+    const canvas = document.getElementById('videoCanvas');
+    const ctx = canvas.getContext('2d');
+    const playOverlay = document.getElementById('playOverlay');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const sceneCategoryEl = document.getElementById('sceneCategory');
+    const sceneTitleEl = document.getElementById('sceneTitle');
+    const timeCounterEl = document.getElementById('timeCounter');
+    const voiceToggle = document.getElementById('voiceToggle');
+    const soundToggle = document.getElementById('soundToggle');
+    const exportVideoBtn = document.getElementById('exportVideoBtn');
+    const timelineSegments = document.getElementById('timelineSegments');
+
+    // Build timeline segments
+    SCENES.forEach((sc, idx) => {
+      const seg = document.createElement('div');
+      seg.className = 'segment';
+      seg.innerHTML = '<div class="segment-fill"></div>';
+      seg.addEventListener('click', () => {
+        changeScene(idx);
+      });
+      timelineSegments.appendChild(seg);
+    });
+
+    // Audio synthesizer
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!isAudioEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === 'whoosh') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(550, now + 0.2);
+          osc.frequency.exponentialRampToValueAtTime(70, now + 0.45);
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.1, now + 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        }
+      } catch (e) {}
+    }
+
+    // Speech synthesis
+    function speakScene(idx) {
+      if (!isVoiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const scene = SCENES[idx];
+      if (!scene) return;
+      const utt = new SpeechSynthesisUtterance(scene.narration);
+      utt.rate = 1.05 * playbackSpeed;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('David') || v.name.includes('Samantha'))) || voices.find(v => v.lang.startsWith('en'));
+      if (enVoice) utt.voice = enVoice;
+      window.speechSynthesis.speak(utt);
+    }
+
+    function changeScene(idx) {
+      currentSceneIdx = idx;
+      sceneProgress = 0;
+      updateHeaderFooter();
+      playSfx('whoosh');
+      if (isPlaying) speakScene(currentSceneIdx);
+    }
+
+    function updateHeaderFooter() {
+      const sc = SCENES[currentSceneIdx];
+      sceneCategoryEl.textContent = sc.category;
+      sceneTitleEl.textContent = sc.title;
+      timeCounterEl.textContent = `0${currentSceneIdx + 1} / 0${SCENES.length}`;
+
+      const segs = timelineSegments.children;
+      for (let i = 0; i < segs.length; i++) {
+        const fill = segs[i].querySelector('.segment-fill');
+        if (i < currentSceneIdx) {
+          fill.style.width = '100%';
+        } else if (i === currentSceneIdx) {
+          fill.style.width = `${sceneProgress * 100}%`;
+        } else {
+          fill.style.width = '0%';
+        }
+      }
+    }
+
+    // UI Listeners
+    function setPlayState(play) {
+      isPlaying = play;
+      playOverlay.style.display = isPlaying ? 'none' : 'flex';
+      playPauseIcon.innerHTML = isPlaying 
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<polygon points="5 3 19 12 5 21 5 3"/>';
+      if (isPlaying) {
+        speakScene(currentSceneIdx);
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => setPlayState(!isPlaying));
+    playOverlay.addEventListener('click', () => setPlayState(true));
+    canvas.addEventListener('click', () => setPlayState(!isPlaying));
+
+    prevBtn.addEventListener('click', () => {
+      if (currentSceneIdx > 0) changeScene(currentSceneIdx - 1);
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentSceneIdx < SCENES.length - 1) changeScene(currentSceneIdx + 1);
+    });
+    restartBtn.addEventListener('click', () => {
+      currentSceneIdx = 0;
+      sceneProgress = 0;
+      totalTime = 0;
+      setPlayState(true);
+      updateHeaderFooter();
+    });
+
+    voiceToggle.addEventListener('click', () => {
+      isVoiceEnabled = !isVoiceEnabled;
+      voiceToggle.classList.toggle('active', isVoiceEnabled);
+      voiceToggle.innerHTML = `<span style="font-size: 8px;">●</span> Voice ${isVoiceEnabled ? 'ON' : 'OFF'}`;
+      if (!isVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else if (isVoiceEnabled && isPlaying) speakScene(currentSceneIdx);
+    });
+
+    soundToggle.addEventListener('click', () => {
+      isAudioEnabled = !isAudioEnabled;
+      soundToggle.classList.toggle('active', isAudioEnabled);
+      soundToggle.innerHTML = `<span style="font-size: 8px;">●</span> Audio ${isAudioEnabled ? 'ON' : 'OFF'}`;
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        playbackSpeed = parseFloat(btn.dataset.speed);
+        if (isPlaying) speakScene(currentSceneIdx);
+      });
+    });
+
+    // 3D Isometric Drawing Engine
+    function draw3DBracket(hasGusset, exaggerateDeflect, showStress, loadActive) {
+      const ox = 1920 * 0.42;
+      const oy = 1080 * 0.56;
+      const cosA = Math.cos(Math.PI / 6);
+      const sinA = Math.sin(Math.PI / 6);
+
+      const project = (x, y, z, dy = 0) => {
+        return {
+          px: ox + (x * cosA - z * cosA) * 2.2,
+          py: oy + (x * sinA + z * sinA - (y + dy)) * 2.2
+        };
+      };
+
+      const L = 200, H = 150, W = 120, tPlate = 10, g = 60;
+
+      const getDeflection = (x) => {
+        if (!exaggerateDeflect) return 0;
+        const maxDef = hasGusset ? 0.457 : 1.333;
+        const scaleFactor = 35;
+        const pulse = 1 + Math.sin(totalTime * 3) * 0.15;
+        const ratio = x / L;
+        return -maxDef * scaleFactor * 0.5 * (3 * ratio * ratio - ratio * ratio * ratio) * pulse;
+      };
+
+      // Rear Boundary Face
+      const r1 = project(-tPlate, 0, 0);
+      const r2 = project(-tPlate, H, 0);
+      const r3 = project(-tPlate, H, W);
+      const r4 = project(-tPlate, 0, W);
+      ctx.fillStyle = 'rgba(30, 58, 138, 0.4)';
+      ctx.beginPath();
+      ctx.moveTo(r1.px, r1.py); ctx.lineTo(r2.px, r2.py); ctx.lineTo(r3.px, r3.py); ctx.lineTo(r4.px, r4.py);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Fixed support hatch lines
+      ctx.strokeStyle = 'rgba(96, 165, 250, 0.5)';
+      ctx.lineWidth = 1.5;
+      for (let hz = -40; hz <= W + 40; hz += 18) {
+        const hA = project(-tPlate, Math.max(0, hz), Math.min(W, hz));
+        const hB = project(-tPlate, Math.min(H, hz + 30), Math.max(0, hz - 30));
+        ctx.beginPath(); ctx.moveTo(hA.px, hA.py); ctx.lineTo(hB.px, hB.py); ctx.stroke();
+      }
+
+      // Vertical Plate
+      const vTop1 = project(-tPlate, H, 0);
+      const vTop2 = project(0, H, 0);
+      const vTop3 = project(0, H, W);
+      const vTop4 = project(-tPlate, H, W);
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(vTop1.px, vTop1.py); ctx.lineTo(vTop2.px, vTop2.py); ctx.lineTo(vTop3.px, vTop3.py); ctx.lineTo(vTop4.px, vTop4.py);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#475569'; ctx.stroke();
+
+      const vFront1 = project(0, tPlate, W);
+      const vFront2 = project(0, H, W);
+      const vFront3 = project(-tPlate, H, W);
+      const vFront4 = project(-tPlate, 0, W);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(vFront1.px, vFront1.py); ctx.lineTo(vFront2.px, vFront2.py); ctx.lineTo(vFront3.px, vFront3.py); ctx.lineTo(vFront4.px, vFront4.py);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.stroke();
+
+      // Horizontal Plate with Slices
+      const numSlices = 20;
+      for (let s = 0; s < numSlices; s++) {
+        const x1 = (s / numSlices) * L;
+        const x2 = ((s + 1) / numSlices) * L;
+        const dy1 = getDeflection(x1);
+        const dy2 = getDeflection(x2);
+
+        let sliceColor = '#334155';
+        if (showStress) {
+          const ratioStress = Math.max(0, 1 - x1 / L);
+          if (ratioStress > 0.75) sliceColor = hasGusset ? '#f97316' : '#ef4444';
+          else if (ratioStress > 0.45) sliceColor = '#eab308';
+          else if (ratioStress > 0.2) sliceColor = '#06b6d4';
+          else sliceColor = '#1e40af';
+        }
+
+        const pt1 = project(x1, tPlate, 0, dy1);
+        const pt2 = project(x2, tPlate, 0, dy2);
+        const pt3 = project(x2, tPlate, W, dy2);
+        const pt4 = project(x1, tPlate, W, dy1);
+        ctx.fillStyle = sliceColor;
+        ctx.beginPath();
+        ctx.moveTo(pt1.px, pt1.py); ctx.lineTo(pt2.px, pt2.py); ctx.lineTo(pt3.px, pt3.py); ctx.lineTo(pt4.px, pt4.py);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)'; ctx.stroke();
+
+        const pf1 = project(x1, 0, W, dy1);
+        const pf2 = project(x2, 0, W, dy2);
+        const pf3 = project(x2, tPlate, W, dy2);
+        const pf4 = project(x1, tPlate, W, dy1);
+        ctx.fillStyle = showStress ? sliceColor : '#1e293b';
+        ctx.beginPath();
+        ctx.moveTo(pf1.px, pf1.py); ctx.lineTo(pf2.px, pf2.py); ctx.lineTo(pf3.px, pf3.py); ctx.lineTo(pf4.px, pf4.py);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#475569'; ctx.stroke();
+      }
+
+      // Load Patch
+      const lpX1 = 150, lpX2 = 200;
+      const lpDy1 = getDeflection(lpX1);
+      const lpDy2 = getDeflection(lpX2);
+      const lp1 = project(lpX1, tPlate + 0.5, 0, lpDy1);
+      const lp2 = project(lpX2, tPlate + 0.5, 0, lpDy2);
+      const lp3 = project(lpX2, tPlate + 0.5, W, lpDy2);
+      const lp4 = project(lpX1, tPlate + 0.5, W, lpDy1);
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(lp1.px, lp1.py); ctx.lineTo(lp2.px, lp2.py); ctx.lineTo(lp3.px, lp3.py); ctx.lineTo(lp4.px, lp4.py);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2; ctx.stroke();
+
+      // Downward Load Arrows
+      if (loadActive) {
+        const arrowXCoords = [165, 185];
+        const arrowZCoords = [25, 60, 95];
+        const arrowPulse = Math.sin(totalTime * 6) * 12;
+        arrowXCoords.forEach(ax => {
+          arrowZCoords.forEach(az => {
+            const dy = getDeflection(ax);
+            const tipPt = project(ax, tPlate + 2, az, dy);
+            const stemLen = 45 + arrowPulse;
+            const topPt = { px: tipPt.px, py: tipPt.py - stemLen };
+            ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.moveTo(topPt.px, topPt.py); ctx.lineTo(tipPt.px, tipPt.py); ctx.stroke();
+            ctx.fillStyle = '#ffedd5';
+            ctx.beginPath();
+            ctx.moveTo(tipPt.px, tipPt.py); ctx.lineTo(tipPt.px - 7, tipPt.py - 15); ctx.lineTo(tipPt.px + 7, tipPt.py - 15);
+            ctx.closePath(); ctx.fill();
+          });
+        });
+        const loadBannerPt = project(175, tPlate + 50, W * 0.5, lpDy2);
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.9)';
+        ctx.fillRect(loadBannerPt.px - 75, loadBannerPt.py - 40, 150, 32);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px monospace';
+        ctx.fillText('P = 1000 N ↓', loadBannerPt.px - 58, loadBannerPt.py - 18);
+      }
+
+      // Gusset
+      if (hasGusset) {
+        const gThick = 10, gz = (W - gThick) / 2;
+        const g1 = project(0, tPlate, gz);
+        const g2 = project(g, tPlate, gz);
+        const g3 = project(0, g + tPlate, gz);
+        const g1b = project(0, tPlate, gz + gThick);
+        const g2b = project(g, tPlate, gz + gThick);
+        const g3b = project(0, g + tPlate, gz + gThick);
+
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.85)';
+        ctx.beginPath();
+        ctx.moveTo(g1b.px, g1b.py); ctx.lineTo(g2b.px, g2b.py); ctx.lineTo(g3b.px, g3b.py);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.stroke();
+
+        ctx.fillStyle = '#059669';
+        ctx.beginPath();
+        ctx.moveTo(g2.px, g2.py); ctx.lineTo(g3.px, g3.py); ctx.lineTo(g3b.px, g3b.py); ctx.lineTo(g2b.px, g2b.py);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // Stress callout
+      if (showStress) {
+        const rootPos = project(0, tPlate, W * 0.5);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rootPos.px, rootPos.py, 22 + Math.sin(totalTime * 5) * 4, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#f87171'; ctx.font = 'bold 14px monospace';
+        ctx.fillText(hasGusset ? 'REDUCED ROOT STRESS: 70 MPa' : 'CRITICAL PEAK STRESS: 100 MPa', rootPos.px - 260, rootPos.py - 15);
+      }
+    }
+
+    // Render loop
+    let lastStamp = performance.now();
+    function renderLoop(now) {
+      const dt = (now - lastStamp) / 1000;
+      lastStamp = now;
+
+      if (isPlaying) {
+        const sc = SCENES[currentSceneIdx];
+        sceneProgress += (dt * playbackSpeed) / sc.duration;
+        totalTime += dt * playbackSpeed;
+
+        if (sceneProgress >= 1) {
+          if (currentSceneIdx < SCENES.length - 1) {
+            changeScene(currentSceneIdx + 1);
+          } else {
+            setPlayState(false);
+            sceneProgress = 1;
+          }
+        }
+        updateHeaderFooter();
+      }
+
+      // Draw HD Screen
+      ctx.fillStyle = '#030712';
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      // Tech Grid
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.45)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1920; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1080); ctx.stroke();
+      }
+      for (let y = 0; y < 1080; y += 60) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1920, y); ctx.stroke();
+      }
+
+      // Floating Particles
+      for (let i = 0; i < 24; i++) {
+        const px = (i * 137.5 + totalTime * 25) % 1920;
+        const py = (i * 93.3 + Math.sin(totalTime * 0.8 + i) * 60 + 1080) % 1080;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(6, 182, 212, 0.25)' : 'rgba(249, 115, 22, 0.2)';
+        ctx.beginPath(); ctx.arc(px, py, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+
+      // HUD Top Header
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.fillRect(0, 0, 1920, 110);
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 110); ctx.lineTo(1920, 110); ctx.stroke();
+
+      ctx.font = 'bold 32px sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('BRACKET SIM — DME49A GROUP 06', 70, 52);
+
+      ctx.font = '18px monospace';
+      ctx.fillStyle = '#06b6d4';
+      ctx.fillText('Small Cooling-Water Pump Support Bracket 3D Simulator', 70, 85);
+
+      const sc = SCENES[currentSceneIdx];
+      const badge = `${sc.category}  |  SCENE 0${sc.id} / 08`;
+      ctx.font = 'bold 16px monospace';
+      const bW = ctx.measureText(badge).width + 36;
+      ctx.fillStyle = 'rgba(6, 182, 212, 0.12)';
+      ctx.fillRect(1920 - 70 - bW, 35, bW, 42);
+      ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(1920 - 70 - bW, 35, bW, 42);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(badge, 1920 - 70 - bW + 18, 62);
+
+      // Scene specific details
+      switch (sc.id) {
+        case 1:
+          draw3DBracket(false, true, true, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.fillRect(80, 180, 680, 500);
+          ctx.strokeStyle = 'rgba(6, 182, 212, 0.5)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(80, 180, 680, 500);
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('MECHANICAL ENGINEERING DESIGN PROJECT', 115, 240);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px sans-serif';
+          ctx.fillText('Small Cooling-Water', 115, 305);
+          ctx.fillText('Pump Support Bracket', 115, 360);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '22px sans-serif';
+          ctx.fillText('Finite Element Analysis & 3D Interactive Simulator', 115, 415);
+          const bullets = [
+            '• Cantilever Bending Mechanics & von Mises Stress',
+            '• Critical Tip Deflection vs Shaft Alignment Limit (1.0 mm)',
+            '• Structural Optimization: Triangular Gusset Stiffener',
+            '• Ansys FEA Mesh Convergence & Equilibrium Verification'
+          ];
+          ctx.font = '17px sans-serif'; ctx.fillStyle = '#cbd5e1';
+          bullets.forEach((b, i) => ctx.fillText(b, 115, 475 + i * 42));
+          break;
+
+        case 2:
+          draw3DBracket(false, true, false, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.fillRect(80, 170, 720, 540);
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.5)'; ctx.lineWidth = 2;
+          ctx.strokeRect(80, 170, 720, 540);
+          ctx.fillStyle = '#fb923c'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('OPERATIONAL ENVIRONMENT & FAILURE HAZARD', 115, 230);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('Ship Engine Room Application', 115, 285);
+          const ctxLines = [
+            'The bracket mounts a 100 kg auxiliary cooling-water pump directly to the',
+            'machinery casing, subjected to continuous marine vibration and dynamic loads.',
+            '',
+            'CRITICAL ENGINEERING HAZARD:',
+            'Excessive cantilever deflection induces angular and parallel shaft misalignment',
+            'between the electric motor and the pump rotor shaft.',
+            '',
+            'CONSEQUENCES OF EXCESS DEFLECTION (> 1.0 mm):',
+            '❌ Accelerated mechanical seal degradation and seawater leakage',
+            '❌ Violent bearing vibration and high-frequency acoustic noise',
+            '❌ Catastrophic cooling-water failure leading to main engine overheating'
+          ];
+          ctxLines.forEach((cl, i) => {
+            ctx.fillStyle = cl.startsWith('❌') ? '#f87171' : cl.startsWith('CRITICAL') ? '#fb923c' : '#cbd5e1';
+            ctx.font = cl.startsWith('CRITICAL') ? 'bold 18px monospace' : '17px sans-serif';
+            ctx.fillText(cl, 115, 340 + i * 34);
+          });
+          break;
+
+        case 3:
+          draw3DBracket(false, false, false, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+          ctx.fillRect(80, 170, 680, 530);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)'; ctx.lineWidth = 2;
+          ctx.strokeRect(80, 170, 680, 530);
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('PARAMETRIC BASELINE GEOMETRY', 115, 230);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('Dimensions & Boundary Specs', 115, 285);
+          const specs = [
+            ['Horizontal Span (L)', '200 mm'],
+            ['Vertical Leg Height (H)', '150 mm'],
+            ['Plate Width (b)', '120 mm'],
+            ['Nominal Thickness (t)', '10 mm (Range: 5 - 20 mm)'],
+            ['Applied Downward Load (P)', '1000 N (~100 kg pump mass)'],
+            ['Load Patch Area', '50 × 120 mm = 6,000 mm²'],
+            ['Load Patch Pressure (p)', '0.167 MPa'],
+            ['Boundary Condition', 'Fully Fixed Rear Vertical Face'],
+            ['Material Specified', 'Structural Steel (E=200 GPa, σy=250 MPa)']
+          ];
+          specs.forEach((sp, i) => {
+            ctx.fillStyle = '#94a3b8'; ctx.font = '16px monospace';
+            ctx.fillText(sp[0], 115, 345 + i * 38);
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 16px monospace';
+            ctx.fillText(sp[1], 430, 345 + i * 38);
+          });
+          break;
+
+        case 4:
+          draw3DBracket(false, true, true, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+          ctx.fillRect(80, 160, 720, 550);
+          ctx.strokeStyle = 'rgba(168, 85, 247, 0.5)'; ctx.lineWidth = 2;
+          ctx.strokeRect(80, 160, 720, 550);
+          ctx.fillStyle = '#c084fc'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('SOLID MECHANICS FORMULATIONS', 115, 220);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('Euler-Bernoulli Beam Model', 115, 275);
+          const mathRows = [
+            ['Root Bending Moment', 'M = P × L', '= 1000 N × 200 mm = 200,000 N·mm'],
+            ['Second Moment of Area', 'I = (b · t³) / 12', '= (120 × 10³) / 12 = 10,000 mm⁴'],
+            ['Bending Stress (Root)', 'σ_bend = M · (t/2) / I', '= (200,000 × 5) / 10,000 = 100.0 MPa'],
+            ['Average Transverse Shear', 'τ = 1.5 × P / (b · t)', '= 1.5 × 1000 / 1200 = 1.25 MPa'],
+            ['von Mises Equivalent Stress', 'σ_vm = √(σ_bend² + 3τ²)', '= √(100² + 3×1.25²) = 100.02 MPa'],
+            ['Tip Deflection', 'δ = (P · L³) / (3 · E · I)', '= (1000 × 200³) / (3 × 200000 × 10000) = 1.333 mm']
+          ];
+          mathRows.forEach((mr, i) => {
+            ctx.fillStyle = '#94a3b8'; ctx.font = '15px sans-serif';
+            ctx.fillText(mr[0], 115, 330 + i * 62);
+            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 17px monospace';
+            ctx.fillText(mr[1], 115, 355 + i * 62);
+            ctx.fillStyle = '#38bdf8'; ctx.font = '15px monospace';
+            ctx.fillText(mr[2], 380, 355 + i * 62);
+          });
+          break;
+
+        case 5:
+          draw3DBracket(false, true, true, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+          ctx.fillRect(80, 170, 720, 520);
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+          ctx.strokeRect(80, 170, 720, 520);
+          ctx.fillStyle = '#f87171'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('⚠️ DESIGN CRITERIA EVALUATION', 115, 230);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('Deflection Exceeds Shaft Limit!', 115, 285);
+
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+          ctx.fillRect(115, 330, 650, 95);
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.5;
+          ctx.strokeRect(115, 330, 650, 95);
+          ctx.fillStyle = '#34d399'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('FACTOR OF SAFETY: FoS = 2.50  ✅ [PASS]', 140, 368);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '16px sans-serif';
+          ctx.fillText('Yield Strength (250 MPa) / σ_vm (100.02 MPa) ≥ Target 2.0. Structural yield is avoided.', 140, 400);
+
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.15)';
+          ctx.fillRect(115, 450, 650, 115);
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.5;
+          ctx.strokeRect(115, 450, 650, 115);
+          ctx.fillStyle = '#f87171'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('TIP DEFLECTION: δ = 1.333 mm  ❌ [FAIL]', 140, 490);
+          ctx.fillStyle = '#fca5a5'; ctx.font = '16px sans-serif';
+          ctx.fillText('Permissible Shaft Misalignment Tolerance: δ_max ≤ 1.0 mm.', 140, 520);
+          ctx.fillText('1.333 mm > 1.0 mm: Pump shaft will bind and destroy mechanical seals.', 140, 545);
+
+          ctx.fillStyle = '#f97316'; ctx.font = 'bold 18px monospace';
+          ctx.fillText('CONCLUSION: Engineering redesign / stiffener modification required!', 115, 620);
+          break;
+
+        case 6:
+          draw3DBracket(true, true, true, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+          ctx.fillRect(80, 160, 720, 550);
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+          ctx.strokeRect(80, 160, 720, 550);
+          ctx.fillStyle = '#34d399'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('STRUCTURAL OPTIMIZATION SOLUTION', 115, 220);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('Triangular Gusset Stiffener', 115, 275);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '17px sans-serif';
+          ctx.fillText('By introducing a 60 mm triangular gusset (g = 60 mm, t = 10 mm):', 115, 315);
+          ctx.fillText('The effective cantilever span is reduced from 200 mm to 140 mm (L_eff = L - g).', 115, 342);
+
+          const tY = 375;
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(115, tY, 650, 40);
+          ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 15px monospace';
+          ctx.fillText('METRIC', 135, tY + 26);
+          ctx.fillText('BASELINE', 320, tY + 26);
+          ctx.fillText('WITH GUSSET', 465, tY + 26);
+          ctx.fillText('IMPACT', 630, tY + 26);
+          const crRows = [
+            ['Effective Span', '200 mm', '140 mm', '-30%'],
+            ['Root Moment', '200 N·m', '140 N·m', '-30%'],
+            ['Max Stress', '100.0 MPa', '70.0 MPa', '-30%'],
+            ['Tip Deflection', '1.333 mm', '0.457 mm', '-66% [PASS]'],
+            ['Factor of Safety', '2.50', '3.57', '+43% Boost'],
+            ['Component Mass', '3.20 kg', '3.34 kg', '+4.4% (negligible)']
+          ];
+          crRows.forEach((cr, i) => {
+            const rY = tY + 45 + i * 38;
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(30, 41, 59, 0.4)' : 'transparent';
+            ctx.fillRect(115, rY - 18, 650, 36);
+            ctx.fillStyle = '#f8fafc'; ctx.font = '15px sans-serif';
+            ctx.fillText(cr[0], 135, rY + 6);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '15px monospace';
+            ctx.fillText(cr[1], 320, rY + 6);
+            ctx.fillStyle = '#34d399'; ctx.font = 'bold 15px monospace';
+            ctx.fillText(cr[2], 465, rY + 6);
+            ctx.fillStyle = cr[3].includes('PASS') ? '#10b981' : '#38bdf8';
+            ctx.font = 'bold 15px monospace';
+            ctx.fillText(cr[3], 630, rY + 6);
+          });
+          break;
+
+        case 7:
+          draw3DBracket(true, false, true, false);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
+          ctx.fillRect(80, 160, 720, 550);
+          ctx.strokeStyle = 'rgba(234, 179, 8, 0.6)'; ctx.lineWidth = 2;
+          ctx.strokeRect(80, 160, 720, 550);
+          ctx.fillStyle = '#facc15'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('FINITE ELEMENT ANALYSIS & VERIFICATION', 115, 220);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('Mesh Convergence & Sanity Checks', 115, 275);
+          const feaList = [
+            ['1. Mesh Convergence Study (Coarse → Medium → Fine):', 'Refining element density verifies that deflection and nominal stress converge to stable values, confirming mathematical grid independence.'],
+            ['2. Static Equilibrium Sanity Check (∑Fy = 0):', 'The integrated vertical reaction force on the rear fixed support must equal exactly 1000 N downward load (Error < 0.1%).'],
+            ['3. Stress Singularity at Re-entrant Corner:', 'Elastic theory dictates infinite stress at a sharp 90° internal corner. Without a transition fillet, peak stress increases unbounded with finer mesh.'],
+            ['4. Physical Boundary Realism:', 'A full rear-face fixed support slightly over-constrains the bracket compared with real bolted flange contacts, underestimating compliance.']
+          ];
+          feaList.forEach((fl, i) => {
+            ctx.fillStyle = '#facc15'; ctx.font = 'bold 17px sans-serif';
+            ctx.fillText(fl[0], 115, 330 + i * 90);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '15px sans-serif';
+            ctx.fillText(fl[1], 115, 360 + i * 90);
+          });
+          break;
+
+        case 8:
+          draw3DBracket(true, true, true, true);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.95)';
+          ctx.fillRect(80, 160, 720, 550);
+          ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 2.5;
+          ctx.strokeRect(80, 160, 720, 550);
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 20px monospace';
+          ctx.fillText('PROJECT SUMMARY & TEAM CONTRIBUTIONS', 115, 220);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('DME49A Group 06 Deliverables', 115, 275);
+          const roles = [
+            ['Student 1 — Geometry & CAD Modelling', 'Parametric CAD geometry, boundary face partitions, load patch definition, and baseline dimensional formulation.'],
+            ['Student 2 — FEA Simulation & Verification', 'Ansys FEA analysis, mesh sensitivity studies, reaction force balance checks, and corner stress singularity analysis.'],
+            ['Student 3 — Animation & Technical Communication', 'Interactive 3D deformation simulator, real-time parametric sensitivity curves, and animated multimedia engineering presentation.']
+          ];
+          roles.forEach((rl, i) => {
+            ctx.fillStyle = '#06b6d4'; ctx.font = 'bold 17px monospace';
+            ctx.fillText(rl[0], 115, 335 + i * 92);
+            ctx.fillStyle = '#e2e8f0'; ctx.font = '15px sans-serif';
+            ctx.fillText(rl[1], 115, 365 + i * 92);
+          });
+          ctx.fillStyle = '#10b981'; ctx.font = 'bold 18px monospace';
+          ctx.fillText('STATUS: Ready for formal Ansys FEA assessment submission.', 115, 625);
+          break;
+      }
+
+      // Subtitles Bar
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.95)';
+      ctx.fillRect(0, 1080 - 140, 1920, 140);
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.7)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 1080 - 140); ctx.lineTo(1920, 1080 - 140); ctx.stroke();
+
+      ctx.fillStyle = '#06b6d4';
+      ctx.fillRect(0, 1080 - 142, 1920 * sceneProgress, 4);
+
+      ctx.font = '22px sans-serif'; ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center';
+      ctx.fillText(sc.narration, 1920 / 2, 1080 - 72);
+      ctx.textAlign = 'left';
+
+      ctx.font = 'bold 14px monospace'; ctx.fillStyle = '#06b6d4';
+      ctx.fillText('VOICEOVER NARRATION [ENG]:', 70, 1080 - 105);
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    requestAnimationFrame(renderLoop);
+
+    // Initial narration on first interaction
+    window.addEventListener('click', function startSpeechOnce() {
+      if (isPlaying) speakScene(currentSceneIdx);
+      window.removeEventListener('click', startSpeechOnce);
+    });
+
+    // Recording Export via MediaRecorder
+    let mediaRecorder = null;
+    let recordedBlobs = [];
+
+    exportVideoBtn.addEventListener('click', () => {
+      if (isRecording) {
+        // Stop recording
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        return;
+      }
+
+      try {
+        isRecording = true;
+        recordedBlobs = [];
+        exportVideoBtn.classList.add('recording-indicator');
+        exportVideoBtn.innerHTML = `<span>⏹ Stop & Save Recording</span>`;
+
+        // Restart to scene 0
+        currentSceneIdx = 0;
+        sceneProgress = 0;
+        totalTime = 0;
+        setPlayState(true);
+        updateHeaderFooter();
+
+        const stream = canvas.captureStream(60);
+        mediaRecorder = new MediaRecorder(stream, {
+          mimeType: 'video/webm;codecs=vp9',
+          videoBitsPerSecond: 8000000
+        });
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedBlobs.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          isRecording = false;
+          exportVideoBtn.classList.remove('recording-indicator');
+          exportVideoBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Export WebM Video</span>`;
+
+          const blob = new Blob(recordedBlobs, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.download = 'bracket-sim-animated-presentation-group06.webm';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+          }, 100);
+        };
+
+        mediaRecorder.start(1000);
+      } catch (err) {
+        alert('MediaRecorder is not supported in this browser environment: ' + err.message);
+        isRecording = false;
+        exportVideoBtn.classList.remove('recording-indicator');
+        exportVideoBtn.innerHTML = `<span>Export WebM Video</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -12,7 +12,8 @@ import {
   MemberContribution,
 } from './types';
 import { calculateAnalytical } from './analytical';
-import { Anchor, Cpu, Compass } from 'lucide-react';
+import { Anchor, Cpu, Compass, Film } from 'lucide-react';
+import { AnimatedVideoModal } from './components/AnimatedVideoModal';
 
 const DEFAULT_INPUTS: SimInputs = {
   load: 1000,
@@ -117,6 +118,7 @@ export function App() {
   const [contributions, setContributions] = useState<MemberContribution[]>(() =>
     loadStorage('contributions', DEFAULT_CONTRIBUTIONS)
   );
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     localStorage.setItem('bracket_sim_inputs', JSON.stringify(inputs));
@@ -201,6 +203,13 @@ export function App() {
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={() => setIsVideoModalOpen(true)}
+            className="flex items-center gap-2 bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-lg shadow-cyan-900/30 border border-cyan-400/30 transition hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <Film className="w-3.5 h-3.5" />
+            <span>Watch Animated Video</span>
+          </button>
           <div className="bg-slate-950 border border-slate-800 px-3 py-1 rounded text-xs font-mono text-slate-300 flex items-center gap-2">
             <Compass className="w-3.5 h-3.5 text-cyan-400" />
             <span>Units: mm / N / MPa</span>
@@ -286,6 +295,15 @@ export function App() {
         setAiLogs={setAiLogs}
         contributions={contributions}
         setContributions={setContributions}
+      />
+
+      {/* Animated Video Presentation Modal */}
+      <AnimatedVideoModal
+        isOpen={isVideoModalOpen}
+        onClose={() => setIsVideoModalOpen(false)}
+        inputs={inputs}
+        material={currentMaterial}
+        results={analyticalResults}
       />
     </div>
   );
